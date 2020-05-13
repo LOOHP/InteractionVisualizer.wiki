@@ -52,9 +52,9 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
     InventoryView view = player.getOpenInventory();
     //In a beacon gui, item slot 1 is the item input
     ItemStack itemstack = view.getItem(0);
-    Location location = view.getTopInventory().getLocation().add(0.5, 1.2, 0.5);
+    Location location = player.getTargetBlockExact(7, FluidCollisionMode.NEVER).getLocation().add(0.5, 1.05, 0.5);
     //Check if an item is present
-    if (itemstack != null) {
+    if (itemstack != null && !itemstack.getType().equals(Material.AIR)) {
       //Create or get an item depends on whether a fake item has already been created
       //import com.loohp.interactionvisualizer.EntityHolders.Item
       Item fakeItem = playerItems.get(player);
@@ -68,7 +68,7 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
       InteractionVisualizerAPI.updateItem(fakeItem);
     } else {
       //Remove the item if one is already spawned
-      Item fakeItem = playerItems.get(player);
+      Item fakeItem = playerItems.remove(player);
       if (fakeItem != null) {
         InteractionVisualizerAPI.removeItem(fakeItem);
       }
@@ -83,7 +83,7 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
     }
     
     //Remove the Item when a player closes the inventory
-    Item fakeItem = playerItems.get(player);
+    Item fakeItem = playerItems.remove(player);
     if (fakeItem != null) {
       InteractionVisualizerAPI.removeItem(fakeItem);
     }
