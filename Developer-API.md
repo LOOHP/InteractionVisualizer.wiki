@@ -16,7 +16,7 @@ public void onEnable() {
 
 ***
 
-## Use the InteractionVisualizer API
+## Using the InteractionVisualizer API
 Here is an example of how to play a fake item throw and catch animation with the API.
 ```java
 public void throw(Player thrower, Player catcher) {
