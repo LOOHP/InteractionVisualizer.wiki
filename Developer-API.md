@@ -101,4 +101,4 @@ public void onEnable() {
   Bukkit.getPluginManager().registerEvents(bi, this);
 }
 ```
-And you are done!
+And it's done!
