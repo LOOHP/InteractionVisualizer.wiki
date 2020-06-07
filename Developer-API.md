@@ -5,7 +5,7 @@ InteractionVisualizer provides an API for developers to create addons for the pl
 
 ## Check if InteractionVisualizer is Enabled
 Here is a simple piece of code to do just that, I'll be putting it in my onEnable method.
-```
+```java
 @Override
 public void onEnable() {
   if (Bukkit.getPluginManager().getPlugin("InteractionVisualizer") != null) {
@@ -18,7 +18,7 @@ public void onEnable() {
 
 ## Use the InteractionVisualizer API
 Here is an example of how to play a fake item throw and catch animation with the API.
-```
+```java
 public void throw(Player thrower, Player catcher) {
     Location from = thrower.getEyeLocation();
     Location to = catcher.getEyeLocation().add(0.0, -0.5, 0.0);
@@ -31,7 +31,7 @@ public void throw(Player thrower, Player catcher) {
 ***
 Here is an example of creating an item display for a beacon.
 ### In your custom beacon display class
-```
+```java
 import java.util.HashMap;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
@@ -93,7 +93,7 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
 }
 ```
 ### In your onEnable Method
-```
+```java
 @Override
 public void onEnable() {
   BeaconItem bi = new BeaconItem();
