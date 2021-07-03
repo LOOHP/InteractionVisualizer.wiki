@@ -19,12 +19,12 @@ public void onEnable() {
 ## Using the InteractionVisualizer API
 Here is an example of how to play a fake item throw and catch animation with the API.
 ```java
-public void throw(Player thrower, Player catcher) {
+public void throw(Player thrower, Player catcher, EntryKey key) {
     Location from = thrower.getEyeLocation();
     Location to = catcher.getEyeLocation().add(0.0, -0.5, 0.0);
     ItemStack item = new ItemStack(Material.DIAMOND, 1);
     //The "true" in the at the end means a pickup sound will be played
-    InteractionVisualizerAPI.playFakeItemThrowAnimation(from, to, item, true);
+    InteractionVisualizerAPI.playFakeItemThrowAnimation(key, from, to, item, true);
 }
 ```
 
@@ -46,7 +46,18 @@ import com.loohp.interactionvisualizer.EntityHolders.Item;
 //Remember to extend VisualizerInteractDisplay
 public class BeaconItem extends VisualizerInteractDisplay implements Listener {
   
+  private EntryKey key;
   private HashMap<Player, Item> playerItems = new HashMap<>();
+
+  public BeaconItem(Plugin plugin) {
+     //Create an EntryKey for InteractionVisualizer to identify this display type
+     key = new EntryKey(plugin, "beacon");
+  }
+
+  @Override
+  public EntryKey key() {
+     return key;
+  }
 
   @Override
   public void process(Player player) {
@@ -64,15 +75,15 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
         fakeItem = InteractionVisualizerAPI.createItemObject(location);
         fakeItem.setGravity(false);
         playerItems.put(player, fakeItem);
-        InteractionVisualizerAPI.spawnFakeItem(fakeItem);
+        InteractionVisualizerAPI.spawnFakeItem(fakeItem, key);
       }
       fakeItem.setItemStack(itemstack);
-      InteractionVisualizerAPI.updateItem(fakeItem);
+      InteractionVisualizerAPI.updateItem(fakeItem, key);
     } else {
       //Remove the item if one is already spawned
       Item fakeItem = playerItems.remove(player);
       if (fakeItem != null) {
-        InteractionVisualizerAPI.removeItem(fakeItem);
+        InteractionVisualizerAPI.removeItem(fakeItem, key);
       }
     }
   }
@@ -87,7 +98,7 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
     //Remove the Item when a player closes the inventory
     Item fakeItem = playerItems.remove(player);
     if (fakeItem != null) {
-      InteractionVisualizerAPI.removeItem(fakeItem);
+      InteractionVisualizerAPI.removeItem(fakeItem, key);
     }
   }
 }
@@ -96,7 +107,7 @@ public class BeaconItem extends VisualizerInteractDisplay implements Listener {
 ```java
 @Override
 public void onEnable() {
-  BeaconItem bi = new BeaconItem();
+  BeaconItem bi = new BeaconItem(this);
   bi.register(InventoryType.BEACON);
   Bukkit.getPluginManager().registerEvents(bi, this);
 }
