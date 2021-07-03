@@ -1,4 +1,4 @@
-InteractionVisualizer provides an API for developers to create addons for the plugin. Here are some simple examples of how to use the API.
+InteractionVisualizer provides an API for developers to create addons for the plugin. Here are some simple examples of how to use the API. **This example is for InteractionVisualizer 1.16.0+**
 ***
 **Remember to put InteractionVisualizer as a dependency or soft-dependency in your plugin.yml!**
 ***
