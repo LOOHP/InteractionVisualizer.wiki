@@ -33,6 +33,7 @@ Here is an example of creating an item display for a beacon.
 ### In your custom beacon display class
 ```java
 import java.util.HashMap;
+import java.util.Map;
 import org.bukkit.Location;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
@@ -49,7 +50,7 @@ import com.loohp.interactionvisualizer.objectholders.EntryKey;
 public class BeaconItem extends VisualizerInteractDisplay implements Listener {
   
   private EntryKey key;
-  private HashMap<Player, Item> playerItems = new HashMap<>();
+  private Map<Player, Item> playerItems = new HashMap<>();
 
   public BeaconItem(Plugin plugin) {
      //Create an EntryKey for InteractionVisualizer to identify this display type
