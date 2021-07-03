@@ -41,7 +41,9 @@ import org.bukkit.event.inventory.InventoryCloseEvent;
 import org.bukkit.event.inventory.InventoryType;
 import org.bukkit.inventory.InventoryView;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.plugin.Plugin;
 import com.loohp.interactionvisualizer.EntityHolders.Item;
+import com.loohp.interactionvisualizer.objectholders.EntryKey;
 
 //Remember to extend VisualizerInteractDisplay
 public class BeaconItem extends VisualizerInteractDisplay implements Listener {
